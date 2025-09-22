@@ -1,5 +1,6 @@
 const addBtn = document.querySelector('#add-btn');
 const todoList = document.querySelector('#todo-list');
+const emptyList = document.querySelector('#empty-list');
 console.log(addBtn);
 
 addBtn.addEventListener('click', (evt) => {
@@ -43,7 +44,6 @@ addBtn.addEventListener('click', (evt) => {
     taskInput.focus();
 
     if (todoList.children.length > 0) {
-        const emptyList = document.querySelector('#empty-list');
         emptyList.classList.add('hidden');
     }
 });
@@ -54,6 +54,10 @@ todoList.addEventListener('click', (evt) => {
     }
     const parentLi = evt.target.closest('li');
     parentLi.remove();
+
+    if (todoList.children.length === 0) {
+        emptyList.classList.remove('hidden');
+    }
 });
 
 todoList.addEventListener('change', (evt) => {
